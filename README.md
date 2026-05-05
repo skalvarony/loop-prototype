@@ -113,6 +113,40 @@ agent's first call; top up at *console.anthropic.com → Plans & Billing*.
 
 ---
 
+## Dataset
+
+The pipeline ingests the **official EQT case-study dataset**: 110K rows
+of synthetic data across **6 CSV tables** (merchants, deals, orders,
+cs_contacts, escalations, chatbot_sessions). The dataset is **provided
+separately** by the case study and is not committed to this repo.
+
+**To run the prototype, place the 6 CSVs inside the [`data/`](data/)
+folder** at the repo root:
+
+```
+data/
+├── merchants.csv          (~2,000 rows)
+├── deals.csv              (~5,000 rows)
+├── orders.csv             (~50,000 rows)
+├── cs_contacts.csv        (~35,000 rows)
+├── escalations.csv        (~3,000 rows)
+└── chatbot_sessions.csv   (~15,000 rows)
+```
+
+A symlink to an existing folder works too:
+
+```bash
+ln -s /path/to/your/EQT-dataset data
+```
+
+After placing the files, verify with `uv run loop stats` — it should
+print the table volumes and the four screaming signals from the case
+study. Full data dictionary in [`data/README.md`](data/README.md);
+schema-translation logic (renames, enum coercions, derived fields) in
+[`src/loop/data/loader.py`](src/loop/data/loader.py).
+
+---
+
 ## Quick start
 
 All commands below run the same way on macOS, Linux, and Windows

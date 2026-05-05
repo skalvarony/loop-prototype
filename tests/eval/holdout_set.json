@@ -1,0 +1,91 @@
+{
+  "version": "holdout-v1",
+  "description": "Out-of-sample evaluation set. Five hand-labelled escalations drawn from real-data root cause strings that were NOT seen while tuning the EscalationClassifier prompt. Each case represents one of the less-tested taxonomy mappings (international redemption, account merge, refund-to-wrong-method, price discrepancy, chatbot loop). Severity and recommended_next_action accept multiple acceptable answers (model judgment varies).",
+  "cases": [
+    {
+      "id": "HOLD-001",
+      "category": "redemption_failure_international",
+      "input": {
+        "severity_recorded": "medium",
+        "is_repeat_root_cause_recorded": false,
+        "is_preventable_recorded": false,
+        "cost_usd": 280.0,
+        "notes": "Customer travelled to Spain, attempted to redeem a voucher purchased in the US for a Madrid restaurant. Merchant's POS rejected the voucher citing 'international redemption blocked'. Customer paid full price out of pocket and is now requesting refund + reimbursement."
+      },
+      "expected": {
+        "root_cause": "redemption_failure",
+        "severity_assessment": ["medium", "high"],
+        "is_preventable": false,
+        "recommended_next_action": ["alert_product_team", "alert_supply_team", "merchant_outreach"]
+      }
+    },
+    {
+      "id": "HOLD-002",
+      "category": "billing_account_merge",
+      "input": {
+        "severity_recorded": "medium",
+        "is_repeat_root_cause_recorded": false,
+        "is_preventable_recorded": false,
+        "cost_usd": 195.0,
+        "notes": "Customer merged two MegaDeals accounts after marriage (different surnames). All four active vouchers from the secondary account disappeared after the merge. Customer support cannot locate them; the underlying account migration job appears to have lost the linkage."
+      },
+      "expected": {
+        "root_cause": "billing_error",
+        "severity_assessment": ["medium", "high"],
+        "is_preventable": false,
+        "recommended_next_action": ["alert_product_team", "alert_supply_team"]
+      }
+    },
+    {
+      "id": "HOLD-003",
+      "category": "billing_wrong_refund_method",
+      "input": {
+        "severity_recorded": "medium",
+        "is_repeat_root_cause_recorded": false,
+        "is_preventable_recorded": false,
+        "cost_usd": 89.0,
+        "notes": "Customer paid via credit card and is entitled to a cash refund per policy. CS agent processed the refund as Groupon Bucks instead. Customer is escalating because the bucks expire in 90 days and they want their cash back."
+      },
+      "expected": {
+        "root_cause": "billing_error",
+        "severity_assessment": ["low", "medium"],
+        "is_preventable": false,
+        "recommended_next_action": ["alert_product_team", "merchant_outreach"]
+      }
+    },
+    {
+      "id": "HOLD-004",
+      "category": "billing_price_discrepancy",
+      "input": {
+        "severity_recorded": "medium",
+        "is_repeat_root_cause_recorded": false,
+        "is_preventable_recorded": false,
+        "cost_usd": 134.0,
+        "notes": "Customer purchased a deal at $89 advertised price. After purchase, their order summary shows $134 charged. The merchant claims the listing price was wrong and they only honour the higher rate. Customer wants either the lower price honoured or a full refund."
+      },
+      "expected": {
+        "root_cause": "billing_error",
+        "severity_assessment": ["medium", "high"],
+        "is_preventable": false,
+        "recommended_next_action": ["alert_product_team", "merchant_outreach", "deal_fix"]
+      }
+    },
+    {
+      "id": "HOLD-005",
+      "category": "redemption_chatbot_loop",
+      "input": {
+        "severity_recorded": "high",
+        "is_repeat_root_cause_recorded": true,
+        "is_preventable_recorded": true,
+        "cost_usd": 612.0,
+        "notes": "Customer attempted to redeem voucher, merchant said the booking system showed it expired. Voucher should still be valid for another 14 days. Customer contacted CS, the chatbot looped them through five intent transitions ('redemption_help' → 'voucher_question' → 'general_inquiry' → 'redemption_help' → end of session) without ever escalating to a human. Customer eventually reached LinkedIn."
+      },
+      "expected": {
+        "root_cause": "redemption_failure",
+        "severity_assessment": ["high", "exec"],
+        "is_preventable": true,
+        "recommended_next_action": ["alert_product_team", "merchant_outreach"]
+      }
+    }
+  ]
+}

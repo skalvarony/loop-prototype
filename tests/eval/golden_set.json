@@ -1,0 +1,346 @@
+{
+  "version": "v1",
+  "description": "Hand-labelled escalations for evaluating LOOP agents. Each case has a clear (or deliberately ambiguous) signal so the classifier can be measured against ground truth. Severity and recommended_next_action accept multiple acceptable answers (model judgment varies).",
+  "cases": [
+    {
+      "id": "EVAL-001",
+      "category": "merchant_not_honoring",
+      "input": {
+        "severity_recorded": "medium",
+        "is_repeat_root_cause_recorded": true,
+        "is_preventable_recorded": true,
+        "cost_usd": 150.0,
+        "notes": "Customer arrived for the spa appointment, merchant refused service citing the deal had different terms than what was published. Customer waited 40 minutes before being turned away."
+      },
+      "expected": {
+        "root_cause": "merchant_not_honoring",
+        "severity_assessment": ["medium", "high"],
+        "is_preventable": true,
+        "recommended_next_action": ["merchant_outreach", "merchant_pause", "alert_supply_team"]
+      }
+    },
+    {
+      "id": "EVAL-002",
+      "category": "merchant_not_honoring",
+      "input": {
+        "severity_recorded": "high",
+        "is_repeat_root_cause_recorded": true,
+        "is_preventable_recorded": true,
+        "cost_usd": 220.0,
+        "notes": "Merchant claimed voucher was not valid for the day customer booked despite the calendar showing availability. This is the third complaint this month against the same merchant."
+      },
+      "expected": {
+        "root_cause": "merchant_not_honoring",
+        "severity_assessment": ["high", "critical"],
+        "is_preventable": true,
+        "recommended_next_action": ["merchant_pause", "merchant_suspend", "alert_supply_team"]
+      }
+    },
+    {
+      "id": "EVAL-003",
+      "category": "merchant_not_honoring",
+      "input": {
+        "severity_recorded": "medium",
+        "is_repeat_root_cause_recorded": false,
+        "is_preventable_recorded": true,
+        "cost_usd": 95.0,
+        "notes": "Customer reports the merchant told them the offer expired even though the voucher was within validity. Merchant added an upsell on top to honor the deal."
+      },
+      "expected": {
+        "root_cause": "merchant_not_honoring",
+        "severity_assessment": ["low", "medium"],
+        "is_preventable": true,
+        "recommended_next_action": ["merchant_outreach", "alert_supply_team"]
+      }
+    },
+    {
+      "id": "EVAL-004",
+      "category": "merchant_unresponsive",
+      "input": {
+        "severity_recorded": "low",
+        "is_repeat_root_cause_recorded": true,
+        "is_preventable_recorded": true,
+        "cost_usd": 60.0,
+        "notes": "Customer tried to book three times via the merchant page, no response from merchant in 8 business days. Merchant phone disconnected, no email reply."
+      },
+      "expected": {
+        "root_cause": "merchant_unresponsive",
+        "severity_assessment": ["medium", "high"],
+        "is_preventable": true,
+        "recommended_next_action": ["merchant_outreach", "merchant_pause", "alert_supply_team"]
+      }
+    },
+    {
+      "id": "EVAL-005",
+      "category": "merchant_unresponsive",
+      "input": {
+        "severity_recorded": "medium",
+        "is_repeat_root_cause_recorded": true,
+        "is_preventable_recorded": true,
+        "cost_usd": 110.0,
+        "notes": "Booking form on merchant page returns errors, no fallback contact. Customer escalated via Twitter after 5 days of silence."
+      },
+      "expected": {
+        "root_cause": "merchant_unresponsive",
+        "severity_assessment": ["medium", "high"],
+        "is_preventable": true,
+        "recommended_next_action": ["merchant_outreach", "merchant_pause", "alert_supply_team"]
+      }
+    },
+    {
+      "id": "EVAL-006",
+      "category": "merchant_unresponsive",
+      "input": {
+        "severity_recorded": "low",
+        "is_repeat_root_cause_recorded": false,
+        "is_preventable_recorded": true,
+        "cost_usd": 45.0,
+        "notes": "Customer says merchant has not replied to two emails over four business days about scheduling. No phone available on listing."
+      },
+      "expected": {
+        "root_cause": "merchant_unresponsive",
+        "severity_assessment": ["low", "medium"],
+        "is_preventable": true,
+        "recommended_next_action": ["merchant_outreach", "alert_supply_team"]
+      }
+    },
+    {
+      "id": "EVAL-007",
+      "category": "deal_misconfiguration",
+      "input": {
+        "severity_recorded": "medium",
+        "is_repeat_root_cause_recorded": true,
+        "is_preventable_recorded": true,
+        "cost_usd": 130.0,
+        "notes": "Customer purchased a Final Sale spa deal but the listing did not mention it required booking 14 days in advance. Customer wants a refund denied by Final Sale policy."
+      },
+      "expected": {
+        "root_cause": "deal_misconfiguration",
+        "severity_assessment": ["medium", "high"],
+        "is_preventable": true,
+        "recommended_next_action": ["deal_fix", "deal_pause", "alert_product_team"]
+      }
+    },
+    {
+      "id": "EVAL-008",
+      "category": "deal_misconfiguration",
+      "input": {
+        "severity_recorded": "low",
+        "is_repeat_root_cause_recorded": false,
+        "is_preventable_recorded": true,
+        "cost_usd": 70.0,
+        "notes": "Voucher said includes massage but on-site the merchant claimed the deal was for a different treatment. Deal copy is unclear about which treatment is included."
+      },
+      "expected": {
+        "root_cause": "deal_misconfiguration",
+        "severity_assessment": ["low", "medium"],
+        "is_preventable": true,
+        "recommended_next_action": ["deal_fix", "alert_product_team"]
+      }
+    },
+    {
+      "id": "EVAL-009",
+      "category": "deal_misconfiguration",
+      "input": {
+        "severity_recorded": "medium",
+        "is_repeat_root_cause_recorded": true,
+        "is_preventable_recorded": true,
+        "cost_usd": 185.0,
+        "notes": "Final Sale flag set but the deal copy promised refund within 7 days. Conflicting policies. Two CS agents disagreed on whether to refund."
+      },
+      "expected": {
+        "root_cause": "deal_misconfiguration",
+        "severity_assessment": ["medium", "high"],
+        "is_preventable": true,
+        "recommended_next_action": ["deal_fix", "deal_pause", "alert_product_team"]
+      }
+    },
+    {
+      "id": "EVAL-010",
+      "category": "redemption_failure",
+      "input": {
+        "severity_recorded": "medium",
+        "is_repeat_root_cause_recorded": true,
+        "is_preventable_recorded": true,
+        "cost_usd": 165.0,
+        "notes": "QR code at the merchant did not scan, manual code rejected as already used. Customer redeemed the voucher online minutes before but the platform showed it as unused to the merchant."
+      },
+      "expected": {
+        "root_cause": "redemption_failure",
+        "severity_assessment": ["medium", "high"],
+        "is_preventable": true,
+        "recommended_next_action": ["alert_product_team"]
+      }
+    },
+    {
+      "id": "EVAL-011",
+      "category": "redemption_failure",
+      "input": {
+        "severity_recorded": "high",
+        "is_repeat_root_cause_recorded": true,
+        "is_preventable_recorded": true,
+        "cost_usd": 240.0,
+        "notes": "Booking confirmation never arrived after the redemption flow completed. Customer showed up at the merchant with no proof, was turned away. Multiple similar reports this week."
+      },
+      "expected": {
+        "root_cause": "redemption_failure",
+        "severity_assessment": ["high", "critical"],
+        "is_preventable": true,
+        "recommended_next_action": ["alert_product_team"]
+      }
+    },
+    {
+      "id": "EVAL-012",
+      "category": "redemption_failure",
+      "input": {
+        "severity_recorded": "low",
+        "is_repeat_root_cause_recorded": false,
+        "is_preventable_recorded": true,
+        "cost_usd": 80.0,
+        "notes": "Customer redeemed online but voucher status still shows unredeemed in app, merchant refused entry. Sync seems delayed by hours."
+      },
+      "expected": {
+        "root_cause": "redemption_failure",
+        "severity_assessment": ["low", "medium"],
+        "is_preventable": true,
+        "recommended_next_action": ["alert_product_team"]
+      }
+    },
+    {
+      "id": "EVAL-013",
+      "category": "policy_ambiguity",
+      "input": {
+        "severity_recorded": "medium",
+        "is_repeat_root_cause_recorded": true,
+        "is_preventable_recorded": true,
+        "cost_usd": 105.0,
+        "notes": "Customer says terms were unclear about gratuity inclusion, merchant added 18% on top. Listing did not specify whether tip was included."
+      },
+      "expected": {
+        "root_cause": "policy_ambiguity",
+        "severity_assessment": ["low", "medium"],
+        "is_preventable": true,
+        "recommended_next_action": ["deal_fix", "alert_product_team"]
+      }
+    },
+    {
+      "id": "EVAL-014",
+      "category": "policy_ambiguity",
+      "input": {
+        "severity_recorded": "medium",
+        "is_repeat_root_cause_recorded": true,
+        "is_preventable_recorded": true,
+        "cost_usd": 140.0,
+        "notes": "Cancellation policy on the listing said 24 hours, the policy in the confirmation email said 48 hours. Customer cancelled at 30 hours and was charged."
+      },
+      "expected": {
+        "root_cause": "policy_ambiguity",
+        "severity_assessment": ["medium", "high"],
+        "is_preventable": true,
+        "recommended_next_action": ["deal_fix", "alert_product_team"]
+      }
+    },
+    {
+      "id": "EVAL-015",
+      "category": "billing_error",
+      "input": {
+        "severity_recorded": "high",
+        "is_repeat_root_cause_recorded": false,
+        "is_preventable_recorded": true,
+        "cost_usd": 220.0,
+        "notes": "Customer was double-charged for a single voucher. Dispute opened with the bank. Refund requested but card statement shows two pending charges."
+      },
+      "expected": {
+        "root_cause": "billing_error",
+        "severity_assessment": ["high", "critical"],
+        "is_preventable": true,
+        "recommended_next_action": ["alert_product_team"]
+      }
+    },
+    {
+      "id": "EVAL-016",
+      "category": "billing_error",
+      "input": {
+        "severity_recorded": "medium",
+        "is_repeat_root_cause_recorded": false,
+        "is_preventable_recorded": true,
+        "cost_usd": 90.0,
+        "notes": "Promo code applied at checkout but the full price was charged. Refund of the difference requested."
+      },
+      "expected": {
+        "root_cause": "billing_error",
+        "severity_assessment": ["low", "medium"],
+        "is_preventable": true,
+        "recommended_next_action": ["alert_product_team"]
+      }
+    },
+    {
+      "id": "EVAL-017",
+      "category": "agent_error",
+      "input": {
+        "severity_recorded": "medium",
+        "is_repeat_root_cause_recorded": true,
+        "is_preventable_recorded": true,
+        "cost_usd": 175.0,
+        "notes": "Previous CS agent applied the wrong refund policy and closed the ticket. Customer reopened the case. Resolution path attempted by agent was not the one specified in the playbook."
+      },
+      "expected": {
+        "root_cause": "agent_error",
+        "severity_assessment": ["medium", "high"],
+        "is_preventable": true,
+        "recommended_next_action": ["alert_product_team", "no_op"]
+      }
+    },
+    {
+      "id": "EVAL-018",
+      "category": "agent_error",
+      "input": {
+        "severity_recorded": "low",
+        "is_repeat_root_cause_recorded": false,
+        "is_preventable_recorded": true,
+        "cost_usd": 65.0,
+        "notes": "Agent transferred customer twice without resolution, ticket was reopened by the customer. The agent did not follow the escalation playbook."
+      },
+      "expected": {
+        "root_cause": "agent_error",
+        "severity_assessment": ["low", "medium"],
+        "is_preventable": true,
+        "recommended_next_action": ["alert_product_team", "no_op"]
+      }
+    },
+    {
+      "id": "EVAL-019",
+      "category": "ambiguous",
+      "input": {
+        "severity_recorded": "exec",
+        "is_repeat_root_cause_recorded": false,
+        "is_preventable_recorded": false,
+        "cost_usd": 380.0,
+        "notes": "Customer reached executive LinkedIn after a months-long sequence of issues spanning a wrong charge, a non-honored voucher, and an unresponsive merchant. Root cause not yet diagnosed by the escalation team."
+      },
+      "expected": {
+        "root_cause": "unknown",
+        "severity_assessment": ["high", "critical"],
+        "is_preventable": false,
+        "recommended_next_action": ["alert_supply_team", "alert_product_team", "no_op"]
+      }
+    },
+    {
+      "id": "EVAL-020",
+      "category": "ambiguous",
+      "input": {
+        "severity_recorded": "medium",
+        "is_repeat_root_cause_recorded": false,
+        "is_preventable_recorded": false,
+        "cost_usd": 130.0,
+        "notes": "Customer contacted us about a delayed shipment but the deal was for a service, not a physical product. Notes are inconsistent and the contact channel was the wrong queue."
+      },
+      "expected": {
+        "root_cause": "unknown",
+        "severity_assessment": ["low", "medium"],
+        "is_preventable": false,
+        "recommended_next_action": ["no_op", "alert_product_team"]
+      }
+    }
+  ]
+}

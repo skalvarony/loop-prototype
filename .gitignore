@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+.python-version
+
+# Environment files
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Data: CSVs are not committed to keep the repo light.
+# The reviewer must drop the dataset/ contents into data/.
+data/*.csv
+data/dataset/
+
+# DuckDB persistence
+*.duckdb
+*.duckdb.wal
+
+# Test artifacts
+.pytest_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+
+# Runtime outputs (each pipeline run lands here)
+runs/

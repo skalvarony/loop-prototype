@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOOP — agentic operational intelligence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-name">LOOP</span>
+      <span class="brand-sub">agentic operational intelligence · live</span>
+    </div>
+    <div class="actions">
+      <span id="status-pill" class="pill pill-idle">idle</span>
+      <button id="run-btn" class="btn-primary">▶ Run pipeline</button>
+    </div>
+  </header>
+
+  <div id="past-run-banner" class="past-run-banner hidden">
+    <span class="past-run-banner-tag">VIEWING PAST RUN</span>
+    <span class="past-run-banner-id" id="past-run-banner-id">—</span>
+    <span class="past-run-banner-title" id="past-run-banner-title"></span>
+    <button id="past-run-banner-clear" class="past-run-banner-clear" title="Clear past run and return to fresh state">✕ clear</button>
+  </div>
+
+  <main class="layout">
+    <!-- LEFT: agent + artifact flow -->
+    <section class="left-pane">
+      <h2 class="pane-title">
+        Data flow
+        <span class="pane-subtitle">agents → artifacts → next agent</span>
+      </h2>
+
+      <div class="flow">
+
+        <!-- ===== Step 1: ClusterDetector ===== -->
+        <div class="flow-step">
+          <div id="agent-cluster_detector" class="agent-card stream-6 idle">
+            <div class="agent-name">ClusterDetector</div>
+            <div class="agent-pattern">SQL + LLM · Stream 6</div>
+            <div class="agent-state">idle</div>
+          </div>
+
+          <div class="produces-arrow">produces ↓</div>
+
+          <div id="artifact-cluster" class="artifact-card hidden" data-kind="RootCauseCluster">
+            <div class="artifact-header">
+              <span class="artifact-kind">RootCauseCluster</span>
+              <span class="artifact-id" id="cluster-id">—</span>
+            </div>
+            <div class="artifact-body">
+              <div class="artifact-row">
+                <span class="artifact-label">root_cause</span>
+                <span class="artifact-value strong" id="cluster-root_cause">—</span>
+              </div>
+              <div class="artifact-row">
+                <span class="artifact-label">severity</span>
+                <span class="artifact-value" id="cluster-severity">—</span>
+              </div>
+              <div class="artifact-narrative" id="cluster-desc">—</div>
+              <div class="artifact-stats">
+                <div><span class="big" id="cluster-n_escalations">0</span><span class="small">escalations</span></div>
+                <div><span class="big" id="cluster-n_merchants">0</span><span class="small">merchants</span></div>
+                <div><span class="big" id="cluster-n_deals">0</span><span class="small">deals</span></div>
+              </div>
+            </div>
+            <div class="consumed-by">↓ consumed by <strong>ImpactAssessor</strong> (sizing) <span class="and">&amp;</span> <strong>CrossStreamRouter</strong> (routing)</div>
+          </div>
+        </div>
+
+        <!-- ===== Step 2: ImpactAssessor ===== -->
+        <div class="flow-step">
+          <div id="agent-impact_assessor" class="agent-card stream-6 idle">
+            <div class="agent-name">ImpactAssessor</div>
+            <div class="agent-pattern">SQL + LLM · Stream 6</div>
+            <div class="agent-state">idle</div>
+          </div>
+
+          <div class="produces-arrow">produces ↓</div>
+
+          <div id="artifact-impact" class="artifact-card hidden" data-kind="Impact">
+            <div class="artifact-header">
+              <span class="artifact-kind">Impact</span>
+              <span class="artifact-confidence" id="impact-confidence">—</span>
+            </div>
+            <div class="artifact-body">
+              <div class="impact-numbers">
+                <div class="impact-number">
+                  <div class="impact-label">direct cost (already incurred)</div>
+                  <div class="impact-value" id="impact-direct">—</div>
+                </div>
+                <div class="impact-number">
+                  <div class="impact-label">blast radius</div>
+                  <div class="impact-value" id="impact-blast">—</div>
+                </div>
+                <div class="impact-number">
+                  <div class="impact-label">projected next 30 days</div>
+                  <div class="impact-value highlight" id="impact-projected">—</div>
+                </div>
+              </div>
+              <div class="artifact-assumptions">
+                <div class="artifact-label">assumptions <span class="muted" id="impact-assumptions-count"></span></div>
+                <ul id="impact-assumptions"></ul>
+              </div>
+            </div>
+            <div class="consumed-by">↓ consumed by <strong>CrossStreamRouter</strong> (L9 routing decision)</div>
+          </div>
+        </div>
+
+        <!-- ===== Step 3: CrossStreamRouter (L9) + sub-agents ===== -->
+        <div class="flow-step">
+          <div id="agent-cross_stream_router" class="agent-card stream-l9 idle">
+            <div class="agent-name">CrossStreamRouter</div>
+            <div class="agent-pattern">L9 · agents-calling-agents</div>
+            <div class="agent-state">idle</div>
+          </div>
+
+          <div class="invokes-arrow">invokes at runtime ↓</div>
+
+          <div class="sub-agents">
+            <div id="agent-deal_auditor" class="agent-card stream-1 idle sub">
+              <div class="agent-name">DealAuditor</div>
+              <div class="agent-pattern">Stream 1</div>
+              <div class="agent-state">idle</div>
+            </div>
+            <div id="agent-merchant_health_monitor" class="agent-card stream-2 idle sub">
+              <div class="agent-name">MerchantHealth</div>
+              <div class="agent-pattern">Stream 2</div>
+              <div class="agent-state">idle</div>
+            </div>
+            <div id="agent-chatbot_intelligence" class="agent-card stream-6 idle sub">
+              <div class="agent-name">ChatbotIntel</div>
+              <div class="agent-pattern">Stream 6</div>
+              <div class="agent-state">idle</div>
+            </div>
+          </div>
+
+          <div class="produces-arrow">aggregates raw actions ↓ then drafts content for each</div>
+
+          <div id="agent-action_drafter" class="agent-card meta idle">
+            <div class="agent-name">ActionDrafter</div>
+            <div class="agent-pattern">single-turn · drafts email / ticket / slack per action</div>
+            <div class="agent-state">idle</div>
+          </div>
+
+          <div class="produces-arrow">produces ↓</div>
+
+          <div id="artifact-plan" class="artifact-card hidden" data-kind="ActionPlan">
+            <div class="artifact-header">
+              <span class="artifact-kind">ActionPlan <span class="muted">· enriched with drafts</span></span>
+              <span class="artifact-id" id="plan-id">—</span>
+            </div>
+            <div class="artifact-body">
+              <div class="artifact-narrative" id="plan-rationale">—</div>
+              <div class="action-bucket-summary" id="plan-buckets"></div>
+              <div class="action-hint muted">click any action to view its drafted content (mocked, never sent)</div>
+              <div class="action-list" id="plan-actions"></div>
+            </div>
+            <div class="consumed-by">↓ consumed by <strong>ExecutiveReporter</strong> (memo composition)</div>
+          </div>
+        </div>
+
+        <!-- ===== Step 4: ExecutiveReporter ===== -->
+        <div class="flow-step">
+          <div id="agent-executive_reporter" class="agent-card meta idle">
+            <div class="agent-name">ExecutiveReporter</div>
+            <div class="agent-pattern">priority scoring · single-turn · memo</div>
+            <div class="agent-state">idle</div>
+          </div>
+
+          <div class="produces-arrow">produces ↓</div>
+
+          <div id="artifact-memo" class="artifact-card final hidden" data-kind="ExecutiveMemo">
+            <div class="artifact-header">
+              <span class="artifact-kind">ExecutiveMemo</span>
+              <span class="artifact-id" id="memo-id-mini">—</span>
+            </div>
+            <div class="artifact-body">
+              <div class="artifact-narrative strong" id="memo-title-mini">—</div>
+              <div class="memo-stats">
+                <div><span class="big" id="memo-n-auto">0</span><span class="small">autonomous</span></div>
+                <div><span class="big" id="memo-n-pending">0</span><span class="small">awaiting approval</span></div>
+              </div>
+              <div class="memo-cta muted">↘ full memo rendered in the right pane</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Footer with run totals -->
+      <footer class="run-footer">
+        <div><span class="footer-label">Calls</span><span id="footer-calls">0</span></div>
+        <div><span class="footer-label">Tokens in</span><span id="footer-tokens-in">0</span></div>
+        <div><span class="footer-label">Tokens out</span><span id="footer-tokens-out">0</span></div>
+        <div><span class="footer-label">Cost</span><span id="footer-cost">$0.00</span></div>
+        <div><span class="footer-label">Elapsed</span><span id="footer-elapsed">0s</span></div>
+      </footer>
+
+      <!-- Per-agent cost breakdown (collapsible) -->
+      <details class="agent-breakdown" id="agent-breakdown">
+        <summary>Per-agent cost breakdown</summary>
+        <div class="agent-breakdown-body" id="agent-breakdown-body">
+          <div class="agent-breakdown-empty">No data yet — run the pipeline to populate.</div>
+        </div>
+      </details>
+
+      <!-- Token/latency timeline visualization (collapsible) -->
+      <details class="agent-breakdown" id="latency-timeline">
+        <summary>Time spent per agent</summary>
+        <div class="latency-timeline-body" id="latency-timeline-body">
+          <div class="agent-breakdown-empty">No data yet — run the pipeline to populate.</div>
+        </div>
+      </details>
+    </section>
+
+    <!-- RIGHT: live log -->
+    <section class="right-pane">
+      <h2 class="pane-title">
+        Live activity
+        <span class="title-controls">
+          <span id="event-counter" class="counter">0 events</span>
+          <span class="view-toggle">
+            <button class="view-btn active" data-view="timeline">Timeline</button>
+            <button class="view-btn" data-view="grouped">Grouped</button>
+          </span>
+          <button id="past-runs-btn" class="btn-secondary btn-tiny" title="Browse memos from previous pipeline runs persisted on disk">Past runs</button>
+        </span>
+      </h2>
+
+      <!-- Past runs drawer (hidden by default) -->
+      <div id="past-runs-panel" class="past-runs-panel hidden">
+        <div class="past-runs-header">
+          <span class="past-runs-title">Past runs · persisted under <code>prototype/runs/&lt;run_id&gt;/</code></span>
+          <button id="past-runs-close" class="btn-secondary btn-tiny">close</button>
+        </div>
+        <div id="past-runs-list" class="past-runs-list"></div>
+      </div>
+
+      <div id="log" class="log">
+        <div class="log-empty">Click "Run pipeline" to start. Events stream in real time.</div>
+      </div>
+
+      <!-- Memo preview slides up when pipeline_complete fires -->
+      <div id="memo-card" class="memo-card hidden">
+        <div class="memo-header">
+          <div class="memo-title" id="memo-title">—</div>
+          <div class="memo-id" id="memo-id">—</div>
+        </div>
+        <div class="memo-body" id="memo-body"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
